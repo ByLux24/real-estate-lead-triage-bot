@@ -31,6 +31,16 @@ class LeadTriageTests(unittest.TestCase):
         }
         self.assertEqual(bot.classify(lead, 50000.0)[0], "REVISION_HUMANA")
 
+    def test_generic_information_request_needs_more_details(self):
+        lead = {
+            "name": "Ana Torres",
+            "channel": "Web",
+            "budget_pen": "",
+            "zone": "Huacho",
+            "message": "Hola, deseo información.",
+        }
+        self.assertEqual(bot.classify(lead, None)[0], "FALTA_INFO")
+
     def test_missing_message_does_not_crash(self):
         lead = {
             "name": "Luis",
