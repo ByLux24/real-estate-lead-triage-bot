@@ -37,6 +37,7 @@ INTERESTS = {
     "información general": re.compile(r"\b(informaci[oó]n|detalles|ubicaci[oó]n|lotes|terrenos)\b", re.I),
 }
 AMBIGUOUS = re.compile(r"^\s*(hola+|buen[oa]s?( d[ií]as| tardes| noches)?|info|informaci[oó]n|precio\??|me interesa|interesad[oa]|quiero saber m[aá]s|quisiera detalles)\s*[!.?]*\s*$", re.I)
+GENERIC_INFO = re.compile(r"\b(deseo|quiero|quisiera|solicito)\s+(m[aá]s\s+)?(informaci[oó]n|detalles)\b", re.I)
 
 
 def clean(value: Any) -> str:
@@ -69,6 +70,8 @@ def classify(lead: dict[str, str], budget: float | None) -> tuple[str, str]:
         return "FALTA_INFO", "No se recibió un mensaje para evaluar."
     if AMBIGUOUS.match(message) or len(message.split()) <= 2:
         return "REVISION_HUMANA", "Consulta demasiado breve o ambigua; requiere contexto."
+    if GENERIC_INFO.search(message):
+        return "FALTA_INFO", "Solicita información general, pero todavía no especifica qué busca."
     intent, urgent = bool(BUY_INTENT.search(message)), bool(URGENCY.search(message))
     has_context = bool(lead["zone"] or budget is not None)
     if intent and (urgent or (budget is not None and has_context)):
