@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+output_leads.json
+output_summary.md
+.pytest_cache/
+.coverage
