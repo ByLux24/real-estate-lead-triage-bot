@@ -95,3 +95,14 @@ real-estate-lead-triage-bot/
 ## Demo
 
 Ejecuta el comando de dry-run y revisa los dos archivos generados. Los seis registros del CSV son ficticios y sirven únicamente como datos de demostración.
+
+
+## Pruebas automatizadas
+
+Ejecuta la suite incluida con Python:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions ejecuta estas pruebas automáticamente en cada push a `main` y en cada pull request dirigido a esa rama.
